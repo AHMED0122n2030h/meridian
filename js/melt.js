@@ -24,9 +24,8 @@
     "  vec2 m=vec2(mod(q.x+.06,.12)-.06,mod(q.z+.06,.12)-.06);",
     "  float gx=sdBox(vec3(m.x,0.,q.z-.27),vec3(.01,9.,.016),0.);",
     "  float gz=sdBox(vec3(q.x-.27,0.,m.y),vec3(.016,9.,.01),0.);",
-    "  core=max(core,-min(gx,gz));",
     "  float fy=mod(q.y-.04,.13)-.065;",
-    "  float plates=sdBox(vec3(q.x,fy,q.z),vec3(.325,.011,.325),.005);",
+    "  float plates=sdBox(vec3(q.x,fy,q.z),vec3(.325,.014,.325),.008);",
     "  plates=max(plates,abs(q.y-1.36)-1.24);",
     "  float d=min(core,plates);",
     "  d=min(d,sdBox(q-vec3(0.,2.70,0.),vec3(.20,.06,.20),.01));",
@@ -38,16 +37,22 @@
     "",
     "/* form 1: CANTILEVER VILLA. Deck, glazed lower volume with mullions, stone fin, long cantilevered upper volume, window band, roof slab */",
     "float sdVilla(vec3 p){",
-    "  float d=sdBox(p-vec3(0.,.04,0.),vec3(1.78,.04,.98),.012);",
-    "  d=min(d,sdBox(p-vec3(-.55,.41,-.12),vec3(.86,.37,.45),.014));",
-    "  d=max(d,-sdBox(p-vec3(-.55,.40,.34),vec3(.74,.18,.12),0.));",
-    "  vec3 q=p-vec3(-.55,.40,.30);",
-    "  q.x=mod(q.x+.185,.37)-.185;",
-    "  d=min(d,max(sdBox(q,vec3(.012,.18,.012),0.),abs(p.x+.55)-.72));",
-    "  d=min(d,sdBox(p-vec3(-1.40,.72,-.05),vec3(.10,.72,.52),.01));",
-    "  d=min(d,sdBox(p-vec3(.52,1.0,-.02),vec3(1.50,.22,.52),.014));",
-    "  d=max(d,-sdBox(p-vec3(.58,1.02,.50),vec3(1.22,.075,.10),0.));",
-    "  d=min(d,sdBox(p-vec3(.52,1.265,-.02),vec3(1.64,.03,.66),.008));",
+    "  float d=sdBox(p-vec3(0.,.055,0.),vec3(1.78,.055,1.0),.03);",
+    "  d=min(d,sdBox(p-vec3(-.90,.79,0.),vec3(.55,.67,.50),.016));",
+    "  d=min(d,sdBox(p-vec3(.15,.37,-.04),vec3(.60,.27,.40),.014));",
+    "  d=min(d,sdBox(p-vec3(.62,1.0,-.04),vec3(1.05,.39,.46),.014));",
+    "  d=min(d,sdBox(p-vec3(-1.58,.92,-.08),vec3(.09,.80,.36),.01));",
+    "  vec3 a=p-vec3(-.90,.40,.50);vec3 b=p-vec3(-.90,1.08,.50);vec3 c=p-vec3(.15,.37,.36);vec3 e=p-vec3(.62,1.0,.42);",
+    "  d=max(d,-sdBox(a,vec3(.40,.21,.09),0.));d=max(d,-sdBox(b,vec3(.40,.27,.09),0.));",
+    "  d=max(d,-sdBox(c,vec3(.52,.21,.09),0.));d=max(d,-sdBox(e,vec3(.92,.27,.10),0.));",
+    "  float m1=mod(a.x+.2,.4)-.2;float m2=mod(c.x+.26,.52)-.26;float m3=mod(e.x+.23,.46)-.23;",
+    "  float mu=max(sdBox(vec3(m1,min(a.y,b.y+.68)-0.,a.z),vec3(.042,.21,.04),.012),abs(a.x)-.40);",
+    "  mu=min(mu,max(sdBox(vec3(m1,b.y,b.z),vec3(.042,.27,.04),.012),abs(b.x)-.40));",
+    "  mu=min(mu,max(sdBox(vec3(m2,c.y,c.z),vec3(.042,.21,.04),.012),abs(c.x)-.52));",
+    "  mu=min(mu,max(sdBox(vec3(m3,e.y,e.z),vec3(.042,.27,.04),.012),abs(e.x)-.92));",
+    "  d=min(d,mu);",
+    "  vec3 r=p-vec3(.0,1.50,0.);r.y+=.04*r.x;",
+    "  d=min(d,sdBox(r,vec3(1.88,.05,.68),.012));",
     "  return d*.85;}",
     "",
     "/* form 2: TERRACE BLOCK. Four stepped tiers with overhanging slabs, recessed glazing with mullions, parapets, a service core */",
@@ -59,8 +64,8 @@
     "    vec3 c=p-vec3(xs,0.,zs);",
     "    float gl=sdBox(c-vec3(0.,y0+.19,0.),vec3(w-.07,.16,dz-.07),.008);",
     "    vec3 g=c-vec3(0.,y0+.19,dz-.07);",
-    "    g.x=mod(g.x+.1,.2)-.1;",
-    "    gl=max(gl,-max(sdBox(g,vec3(.008,.13,.02),0.),abs(c.x)-(w-.14)));",
+    "    g.x=mod(g.x+.12,.24)-.12;",
+    "    gl=max(gl,-max(sdBox(g,vec3(.018,.13,.03),0.),abs(c.x)-(w-.14)));",
     "    float slab=sdBox(c-vec3(0.,y0+.375,0.),vec3(w,.028,dz),.006);",
     "    float par=sdBox(c-vec3(0.,y0+.425,dz-.012),vec3(w,.028,.011),.003);",
     "    d=min(d,min(gl,min(slab,par)));",
@@ -107,10 +112,10 @@
     "  if(uSwell>.01){float sw=(length(p/vec3(1.,.55,1.)-vec3(0.,.02,0.))-.62*uSwell)*.55;d=smin(d,sw,.3);}",
     "  return d;}",
     "",
-    "vec3 calcN(vec3 p,float t){vec2 e=vec2(1.,-1.)*.0009*(1.+t*.15);",
+    "vec3 calcN(vec3 p,float t){vec2 e=vec2(1.,-1.)*max(.0009*(1.+t*.15),1.3*t/(uRes.y*uFocal));",
     "  return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}",
     "",
-    "float bar(float x,float c,float w){return 1.-smoothstep(w,w+.05,abs(x-c));}",
+    "float bar(float x,float c,float w){return 1.-smoothstep(w,w+.16,abs(x-c));}",
     "/* studio probe: bright floor bounce with a horizon glow, strip lights, dark ceiling with a soft box */",
     "vec3 env(vec3 d){",
     "  float h=d.y;",
@@ -120,8 +125,11 @@
     "  vec3 c=mix(low,up,smoothstep(-.06,.03,h));",
     "  float strips=(bar(d.x,-.72,.05)+bar(d.x,.78,.04)+bar(d.z,-.62,.05)*.7)*smoothstep(-.5,-.2,h)*(1.-smoothstep(.35,.55,h));",
     "  c+=vec3(3.0)*strips;",
+    "  c+=vec3(2.2)*smoothstep(.55,.85,d.z)*smoothstep(-.1,.12,h)*(1.-smoothstep(.35,.6,h))*(1.-smoothstep(.5,1.,abs(d.x-.1)));",
+    "  c*=mix(1.,.3,smoothstep(.55,.9,-d.z)*smoothstep(-.05,.1,h));",
+    "  c*=mix(.35,1.,smoothstep(-.35,.1,h)+smoothstep(.2,.6,h));",
     "  float top=smoothstep(.58,.68,h)*(1.-smoothstep(.82,.92,h))*(1.-smoothstep(.5,1.1,abs(d.x)));",
-    "  c+=vec3(2.6)*top;",
+    "  c+=vec3(.9)*top;",
     "  return c;}",
     "",
     "float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}",
@@ -135,14 +143,15 @@
     "",
     "vec3 shade(vec3 ro,vec3 rd,float t,vec3 L){",
     "  vec3 p=ro+rd*t;vec3 n=calcN(p,t);",
+    "  n=normalize(n+.05*vec3(sin(p.y*2.6+p.x*1.3+p.z),0.,sin(p.y*2.1-p.z*1.7+p.x*.8))*smoothstep(.15,.6,p.y));",
     "  vec3 r=reflect(rd,n);",
     "  float ndv=max(dot(-rd,n),0.);",
     "  float fr=pow(1.-ndv,3.);",
-    "  float F=.05+.95*fr;",
+    "  float F=.22+.78*fr;",
     "  float ao=clamp(.45+.55*map(p+n*.16)/.16,0.,1.);",
     "  vec3 refl=env(r)*mix(.5,1.,ao)*(1.+1.4*exp(-p.y*1.6));",
     "  float sp=pow(max(dot(r,L),0.),160.)*2.2+pow(max(dot(r,normalize(vec3(.6,.5,.7))),0.),60.)*.35;",
-    "  vec3 c=vec3(.006)+refl*F*1.15+vec3(sp)*(.25+.75*fr);",
+    "  vec3 c=vec3(.004)+refl*F*1.25+vec3(sp)*(.25+.75*fr);",
     "  c+=vec3(.015)*max(dot(n,L),0.);",
     "  return c;}",
     "",
@@ -189,7 +198,6 @@
     "  col=pow(col,vec3(.4545));",
     "  vec2 q=gl_FragCoord.xy/uRes;",
     "  col*=1.-.10*pow(length(q-.5)*1.25,2.2);",
-    "  col+=(hash(gl_FragCoord.xy)-.5)/255.;",
     "  gl_FragColor=vec4(col,1.);",
     "}"
   ].join('\n');
@@ -270,6 +278,15 @@
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
+    var bvs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    var bfs = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 v;uniform sampler2D t;uniform vec2 d;void main(){vec4 c=texture2D(t,v+vec2(-.25,-.25)*d)+texture2D(t,v+vec2(.25,-.25)*d)+texture2D(t,v+vec2(-.25,.25)*d)+texture2D(t,v+vec2(.25,.25)*d);gl_FragColor=vec4(c.rgb*.25,1.);}';
+    var bprog = gl.createProgram();
+    var bvsS = sh(gl.VERTEX_SHADER, bvs), bfsS = sh(gl.FRAGMENT_SHADER, bfs);
+    gl.attachShader(bprog, bvsS); gl.attachShader(bprog, bfsS);
+    gl.bindAttribLocation(bprog, 0, 'p');
+    gl.linkProgram(bprog);
+    var bU = { t: gl.getUniformLocation(bprog, 't'), d: gl.getUniformLocation(bprog, 'd') };
+    var tex = gl.createTexture(), fbo = gl.createFramebuffer(), iw = 0, ih = 0;
     var U = {};
     ['uRes', 'uTW', 'uA', 'uB', 'uPW', 'uRip', 'uSwell', 'uShift', 'uFocal', 'uAng'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
@@ -277,8 +294,9 @@
     var paused = false;
     var frozen = opts.freezeAt != null;
     if (frozen) clock = opts.freezeAt;
-    var scale = Math.min(window.devicePixelRatio || 1, 1.5);
-    var maxScale = Math.min(window.devicePixelRatio || 1, 1.5);
+    var LEVELS = [2, 1.6, 1.3, 1, 0.8, 0.7], lvl = 0;
+    var dprCap = Math.min(window.devicePixelRatio || 1, 1.5);
+    var scale = dprCap;
     var avg = 16, slow = 0, fast = 0;
     var cssW = 1, cssH = 1;
     var lastPhase = '';
@@ -288,16 +306,30 @@
     function resize() {
       var r = canvas.getBoundingClientRect();
       cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
+      var S = LEVELS[lvl];
+      scale = Math.min(dprCap, S);
       var w = Math.max(2, Math.round(cssW * scale)), h = Math.max(2, Math.round(cssH * scale));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      gl.viewport(0, 0, w, h);
+      var nw = Math.max(2, Math.min(4096, Math.round(cssW * S))), nh = Math.max(2, Math.min(4096, Math.round(cssH * S)));
+      if (nw !== iw || nh !== ih) {
+        iw = nw; ih = nh;
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, iw, ih, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
       dirty = true;
     }
 
     function draw() {
       var tw = clock % WRAP;
       var st = state(clock);
-      var aspect = canvas.width / canvas.height;
+      var aspect = iw / ih;
       var port = aspect < 0.9;
       var F = port ? [1.05, 0.62, 0.66] : [1.25, 1.5, 1.45];
       var SH = port ? [-0.12, -0.14, -0.14] : [0, -0.02, -0.02];
@@ -309,7 +341,10 @@
       }
       var focal = fa + (fb - fa) * mix;
       var shift = sa + (sb - sa) * mix;
-      gl.uniform2f(U.uRes, canvas.width, canvas.height);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, iw, ih);
+      gl.useProgram(prog);
+      gl.uniform2f(U.uRes, iw, ih);
       gl.uniform1f(U.uTW, tw);
       gl.uniform2f(U.uA, st.a, st.eA);
       gl.uniform2f(U.uB, st.b, st.eB);
@@ -320,6 +355,15 @@
       gl.uniform1f(U.uFocal, focal);
       gl.uniform1f(U.uAng, 0.55 + 0.35 * Math.sin(tw * 0.1 * 1.0) + 0.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(bprog);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(bU.t, 0);
+      gl.uniform2f(bU.d, 1 / canvas.width, 1 / canvas.height);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(prog);
       var label = st.phase === 'hold' ? 'FORM 0' + (st.cur + 1) + ' / 03 \u2014 ' + NAMES[st.cur] : 'RESHAPING';
       if (label !== lastPhase) { lastPhase = label; if (opts.onLabel) opts.onLabel(label, st); }
     }
@@ -333,8 +377,8 @@
       if (!self.isStatic && !frozen) {
         avg = avg * 0.92 + dt * 1000 * 0.08;
         if (avg > 30) { slow++; fast = 0; } else if (avg < 15) { fast++; slow = 0; } else { slow = fast = 0; }
-        if (slow > 20 && scale > 0.7) { scale = Math.max(0.7, scale * 0.82); slow = 0; avg = 20; resize(); }
-        else if (fast > 240 && scale < maxScale * 0.95) { scale = Math.min(maxScale, scale * 1.12); fast = 0; resize(); }
+        if (slow > 20 && lvl < LEVELS.length - 1) { lvl++; slow = 0; avg = 20; resize(); }
+        else if (fast > 240 && lvl > 0) { lvl--; fast = 0; resize(); }
       }
     };
 
@@ -361,7 +405,7 @@
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
       try {
-        gl.deleteBuffer(buf); gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs);
+        gl.deleteBuffer(buf); gl.deleteTexture(tex); gl.deleteFramebuffer(fbo); gl.deleteProgram(bprog); gl.deleteShader(bvsS); gl.deleteShader(bfsS); gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs);
         var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext();
       } catch (e) { /* noop */ }
     };
