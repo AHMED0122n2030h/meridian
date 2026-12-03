@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MERIDIAN — An address is a statement.</title>
+<meta name="description" content="MERIDIAN is a premium residential developer. Three residences: a slender tower, a cantilever villa and a terraced block. Concept website.">
+<meta name="theme-color" content="#ecebe7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ecebe7'/%3E%3Crect x='13' y='5' width='6' height='22' fill='%23101010'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#statement">Skip to content</a>
+
+<header class="bar" id="top">
+  <a class="mark" href="#hero" aria-label="MERIDIAN, back to top">MERIDIAN</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  <nav id="nav" aria-label="Primary">
+    <a href="#statement">Studio</a>
+    <a href="#residences">Residences</a>
+    <a href="#gallery">Details</a>
+    <a href="#enquire">Enquire</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-label="MERIDIAN hero">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <img id="poster" class="poster" src="assets/poster.jpg" alt="A dark glossy tower on a white studio floor" hidden>
+  <div class="hero-copy">
+    <h1>AN ADDRESS IS A STATEMENT.</h1>
+    <hr>
+    <a class="btn" href="#residences">View residences</a>
+  </div>
+  <div class="hero-foot">
+    <p class="caption" id="caption" aria-live="off">FORM 01 / 03 — AXIS TOWER</p>
+    <div class="hero-ctrl">
+      <button class="link-btn" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+      <a class="link-btn" href="#statement">Scroll</a>
+    </div>
+  </div>
+</section>
+
+<section class="statement" id="statement">
+  <p class="eyebrow">01 &mdash; Studio</p>
+  <p class="big reveal">Meridian builds fewer, quieter buildings. Each one is a single material idea, drawn once and held to for every detail.</p>
+  <dl class="facts reveal">
+    <div><dt>Residences</dt><dd>03</dd></div>
+    <div><dt>Material palette</dt><dd>Black glass, steel, stone</dd></div>
+    <div><dt>Approach</dt><dd>One form per address</dd></div>
+  </dl>
+</section>
+
+<section class="residences" id="residences">
+  <div class="sec-head"><p class="eyebrow">02 &mdash; Residences</p><p class="sec-note">Three forms. The same standard.</p></div>
+
+  <article class="row reveal" id="r-axis">
+    <div class="row-art" data-art="tower" role="img" aria-label="Axis Tower, a slender dark glass tower"></div>
+    <div class="row-body">
+      <p class="num">01</p>
+      <h2>AXIS TOWER</h2>
+      <p class="lede">A slender 41-storey tower. One residence per floor above the thirtieth, with full-width glazing on four sides.</p>
+      <table class="specs"><caption class="sr">Axis Tower specifications</caption>
+        <tr><th scope="row">Residences</th><td>2 to 4 bedrooms</td></tr>
+        <tr><th scope="row">Area</th><td>120 &ndash; 340 m&sup2;</td></tr>
+        <tr><th scope="row">Height</th><td>41 storeys</td></tr>
+        <tr><th scope="row">From</th><td>USD 1.2M</td></tr>
+      </table>
+      <button class="btn ghost" type="button" data-enquire="Axis Tower">Enquire about Axis</button>
+    </div>
+  </article>
+
+  <article class="row flip reveal" id="r-villa">
+    <div class="row-art" data-art="villa" role="img" aria-label="Cantilever Villa, a low villa with a cantilevered upper volume"></div>
+    <div class="row-body">
+      <p class="num">02</p>
+      <h2>CANTILEVER VILLA</h2>
+      <p class="lede">A low villa on a single level plinth. The upper volume projects six metres over the garden without a visible support.</p>
+      <table class="specs"><caption class="sr">Cantilever Villa specifications</caption>
+        <tr><th scope="row">Residence</th><td>5 bedrooms</td></tr>
+        <tr><th scope="row">Area</th><td>640 m&sup2; on a 1,800 m&sup2; plot</td></tr>
+        <tr><th scope="row">Cantilever</th><td>6.0 m</td></tr>
+        <tr><th scope="row">From</th><td>USD 6.8M</td></tr>
+      </table>
+      <button class="btn ghost" type="button" data-enquire="Cantilever Villa">Enquire about the Villa</button>
+    </div>
+  </article>
+
+  <article class="row reveal" id="r-terrace">
+    <div class="row-art" data-art="terrace" role="img" aria-label="Terrace Block, a stepped terraced building"></div>
+    <div class="row-body">
+      <p class="num">03</p>
+      <h2>TERRACE BLOCK</h2>
+      <p class="lede">Twenty-four residences stepped back in four tiers. Every home has a private planted terrace the width of its living room.</p>
+      <table class="specs"><caption class="sr">Terrace Block specifications</caption>
+        <tr><th scope="row">Residences</th><td>3 to 4 bedrooms</td></tr>
+        <tr><th scope="row">Area</th><td>180 &ndash; 420 m&sup2;</td></tr>
+        <tr><th scope="row">Homes</th><td>24 across 4 tiers</td></tr>
+        <tr><th scope="row">From</th><td>USD 2.1M</td></tr>
+      </table>
+      <button class="btn ghost" type="button" data-enquire="Terrace Block">Enquire about Terrace</button>
+    </div>
+  </article>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="sec-head"><p class="eyebrow">03 &mdash; Details</p>
+    <div class="filters" role="group" aria-label="Filter details">
+      <button type="button" class="chip on" data-f="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-f="drawing" aria-pressed="false">Drawings</button>
+      <button type="button" class="chip" data-f="material" aria-pressed="false">Materials</button>
+    </div>
+  </div>
+  <ul class="grid" id="grid"></ul>
+</section>
+
+<section class="enquire" id="enquire">
+  <div class="enq-intro">
+    <p class="eyebrow">04 &mdash; Enquire</p>
+    <h2 class="big-h">Request the private brochure.</h2>
+    <p class="muted">Tell us which residence interests you. This is a concept site: the form is checked and confirmed in your browser and nothing is sent anywhere.</p>
+  </div>
+  <form id="form" novalidate>
+    <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>
+    <div class="field"><label for="f-phone">Phone <span class="opt">optional</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="e-phone"><p class="err" id="e-phone" role="alert"></p></div>
+    <div class="field"><label for="f-res">Residence</label>
+      <select id="f-res" name="residence" required aria-describedby="e-res">
+        <option value="">Select</option><option>Axis Tower</option><option>Cantilever Villa</option><option>Terrace Block</option><option>Not sure yet</option>
+      </select><p class="err" id="e-res" role="alert"></p></div>
+    <div class="field wide"><label for="f-msg">Message <span class="opt" id="count">0 / 500</span></label><textarea id="f-msg" name="message" rows="4" maxlength="500" aria-describedby="e-msg"></textarea><p class="err" id="e-msg" role="alert"></p></div>
+    <div class="field wide check"><label class="cb"><input id="f-ok" type="checkbox" name="consent" aria-describedby="e-ok"><span>I agree to be contacted about this enquiry.</span></label><p class="err" id="e-ok" role="alert"></p></div>
+    <div class="wide"><button class="btn solid" type="submit">Send enquiry</button></div>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1">
+    <p class="eyebrow">Received</p>
+    <h3 id="doneTitle">Thank you.</h3>
+    <p id="doneText"></p>
+    <p class="ref" id="doneRef"></p>
+    <button class="btn ghost" type="button" id="again">Make another enquiry</button>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-big">MERIDIAN</div>
+  <div class="foot-cols">
+    <p>Concept website. Meridian is a fictional developer and the residences shown do not exist.</p>
+    <nav aria-label="Footer"><a href="#residences">Residences</a><a href="#gallery">Details</a><a href="#enquire">Enquire</a><a href="#top" id="toTop">Back to top</a></nav>
+  </div>
+  <p class="legal">&copy; 2026 Meridian Concept. All rights reserved.</p>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Detail viewer" hidden>
+  <button class="lb-x" id="lbClose" type="button" aria-label="Close">Close</button>
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous">Prev</button>
+  <figure><div class="lb-art" id="lbArt"></div><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="Next">Next</button>
+</div>
+
+<script src="js/loop.js"></script>
+<script src="js/melt.js"></script>
+<script src="js/art.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
